@@ -7,8 +7,9 @@ name: Refresh deck snapshot
 
 on:
   schedule:
-    # Daily at 13:00 UTC. Scheduled runs only fire from the default branch.
-    - cron: '0 13 * * *'
+    # Monthly, on the 1st at 13:00 UTC. Scheduled runs only fire from the
+    # default branch. Run it by hand from the Actions tab after a deck change.
+    - cron: '0 13 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -61,5 +62,5 @@ jobs:
               --base "${{ github.event.repository.default_branch }}" \
               --head "$BRANCH" \
               --title "Refresh Archidekt deck snapshot" \
-              --body "Automated daily refresh of \`data/decks-snapshot.json\` from the public Archidekt folder. The site reads Archidekt live; this file is only the fallback."
+              --body "Automated monthly refresh of \`data/decks-snapshot.json\` from the public Archidekt folder. The site reads Archidekt live; this file is only the fallback."
           fi
